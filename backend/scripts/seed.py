@@ -188,13 +188,11 @@ def seed_assets(
         employee = employees.get(employee_code)
         asset_status = AssetStatus(status)
 
-        if asset_status == AssetStatus.ASSIGNED:
-            if (
-                employee is None
-                or employee.employment_status != EmploymentStatus.ACTIVE
-            ):
-                employee = None
-                asset_status = AssetStatus.AVAILABLE
+        if asset_status == AssetStatus.ASSIGNED and (
+            employee is None or employee.employment_status != EmploymentStatus.ACTIVE
+        ):
+            employee = None
+            asset_status = AssetStatus.AVAILABLE
 
         asset = Asset(
             asset_code=code,
