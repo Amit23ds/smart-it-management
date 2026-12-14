@@ -10,6 +10,7 @@ from app.core.config import settings
 from app.db.session import get_db
 from app.routers.asset import router as asset_router
 from app.routers.employee import router as employee_router
+from app.routers.subscription import router as subscription_router
 
 app = FastAPI(
     title=settings.APP_NAME,
@@ -28,6 +29,7 @@ app.add_middleware(
 )
 app.include_router(employee_router)
 app.include_router(asset_router)
+app.include_router(subscription_router)
 
 
 @app.get("/", tags=["System"])
