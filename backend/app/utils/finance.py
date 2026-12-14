@@ -51,14 +51,7 @@ def estimated_unused_license_cost(
     total_licenses: int,
     used_licenses: int,
 ) -> Decimal:
-    unused = unused_licenses(
-        total_licenses,
-        used_licenses,
-    )
+    unused = total_licenses - used_licenses
+    months = BILLING_MONTHS[billing_cycle]
 
-    monthly_cost = monthly_equivalent(
-        cost,
-        billing_cycle,
-    )
-
-    return monthly_cost * Decimal(unused) / Decimal(total_licenses)
+    return cost * Decimal(unused) / (Decimal(months) * Decimal(total_licenses))

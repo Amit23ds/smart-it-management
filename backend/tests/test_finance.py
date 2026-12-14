@@ -130,3 +130,14 @@ def test_calendar_renewal(current, cycle, expected):
     )
 
     assert result == date.fromisoformat(expected)
+
+
+def test_unused_license_half_cent_rounding():
+    result = estimated_unused_license_cost(
+        Decimal("0.04"),
+        BillingCycle.QUARTERLY,
+        8,
+        5,
+    )
+
+    assert round_money(result) == Decimal("0.01")

@@ -16,11 +16,12 @@ ANNUAL_MULTIPLIER = case(
 
 ANNUAL_COST = Subscription.subscription_cost * ANNUAL_MULTIPLIER
 
-MONTHLY_COST = cast(ANNUAL_COST, Numeric(40, 20)) / Decimal(12)
-
 UNUSED_LICENSES = Subscription.total_licenses - Subscription.used_licenses
 
-UNUSED_LICENSE_COST = MONTHLY_COST * UNUSED_LICENSES / Subscription.total_licenses
+UNUSED_LICENSE_COST = cast(
+    ANNUAL_COST * UNUSED_LICENSES,
+    Numeric(50, 20),
+) / (Decimal(12) * Subscription.total_licenses)
 
 
 def get_asset_summary(db: Session):
