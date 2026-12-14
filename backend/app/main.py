@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import settings
 from app.db.session import get_db
+from app.routers.asset import router as asset_router
 from app.routers.employee import router as employee_router
 
 app = FastAPI(
@@ -26,6 +27,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.include_router(employee_router)
+app.include_router(asset_router)
 
 
 @app.get("/", tags=["System"])
